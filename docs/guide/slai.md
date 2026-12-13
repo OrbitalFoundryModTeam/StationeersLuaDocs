@@ -39,7 +39,7 @@ The host checks the files and saves them in `Documents/My Games/Stationeers/Stat
 
 Prewarming loads the models in the background so your first question gets a quicker reply. If you'd prefer to load each model when you first use it, turn off prewarming in **Manage AI Models**.
 
-Windows hosts can use DirectML for chat. On native Apple Silicon and Linux builds, the models run on the CPU.
+Local models run on the CPU by default. On Windows, you can enable DirectML for chat.
 
 ## Dedicated servers
 
