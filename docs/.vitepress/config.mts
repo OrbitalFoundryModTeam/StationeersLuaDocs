@@ -62,6 +62,14 @@ export default defineConfig({
             { text: 'Migrating from IC10', link: '/guide/migrating-from-ic10' },
           ]
         },
+        {
+          text: 'StationeersLua AI (SLAI)',
+          items: [
+            { text: 'Setup & first chat', link: '/guide/slai' },
+            { text: 'Microphones & speakers', link: '/guide/slai-voice' },
+            { text: 'Lua jobs & agent tools', link: '/guide/slai-tools' },
+          ]
+        },
       ],
       '/api/': [
         {
