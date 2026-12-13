@@ -59,7 +59,7 @@ while true do
 end
 ```
 
-Want to talk to a console or put an intercom in your base? [StationeersLua AI (SLAI)](/guide/slai) adds chat, voice and tools to Lua chips.
+With the optional [StationeersLua AI (SLAI)](/guide/slai) add-on, you can ask a console to check a door or set up an intercom between rooms.
 
 ::: tip New to StationeersLua?
 Check out the [Getting Started guide](/guide/getting-started) for a step-by-step walkthrough, or jump straight to the [API Reference](/api/device-io) if you know what you're looking for.

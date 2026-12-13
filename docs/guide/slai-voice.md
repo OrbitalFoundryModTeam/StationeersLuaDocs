@@ -1,16 +1,20 @@
 # Microphones and speakers
 
-Enable all three stages in [AI setup](./slai) and try `Examples/chat_basic.lua`. A ScriptedScreens console has a built-in microphone and speaker. In an IC housing, wire a microphone to **d0** and a speaker to **d1**.
+Turn on all three stages in [AI setup](./slai). A ScriptedScreens console already has a microphone and speaker, so you can run `Examples/chat_basic.lua` there right away. For an IC housing, wire up the room first.
 
 ## Build an intercom
 
-1. Print **Kit (Lua Audio)** at the Electronics Printer. Choose the blue **Lua Microphone**. Print another kit for the orange **Lua Speaker**, or use a vanilla Passive Speaker or Klaxon Speaker.
-2. Connect the devices to the housing's data network. Assign the pins and check power and volume. World speakers need atmosphere.
-3. Stand within 4 m of the microphone, aim at it and press **V**. Approve push-to-talk, then hold **V** to talk and release to send. On a console, aim at the console itself.
+1. At the Electronics Printer, print **Kit (Lua Audio)** and build the blue **Lua Microphone**. If you already have a Passive Speaker or Klaxon Speaker, use it. Otherwise, print a second kit and build the orange **Lua Speaker**.
+2. Connect both devices to the housing's data network. Assign the mic to **d0** and the speaker to **d1**. Check the power and volume, then run the script. You won't hear a speaker in vacuum.
+3. Stand within 4 m and aim at the mic or console. Press **V** to bring up the permission prompt. Once you allow push-to-talk, hold **V** while you speak and release it to send.
 
-Push-to-talk and automatic recording have separate permissions. Each choice applies to all chips using that mode until you leave the world. Automatic capture can start immediately when you approve it. The operating system may ask for microphone permission too.
+You can allow push-to-talk and decline automatic recording. Each choice applies to every chip using that mode until you leave the world. If you allow automatic recording, a chip can start recording right away. Your operating system may also ask for microphone access.
 
-## Choose a room
+For a wake phrase, try `speech.listen({wake = "hey computer", require_ptt = true})`. Hold V as usual and start your question with "hey computer".
+
+## Add a second room
+
+Wire the second mic to **d2** and its speaker to **d3**. This script listens at either mic and announces the shift change in both rooms. The announcement plays even if nobody speaks.
 
 ```lua
 local speech, tts = slai.speech(), slai.tts()
@@ -18,15 +22,19 @@ local listen = speech.listen({microphones = {"d0", "d2"}, require_ptt = true})
 local announcement = tts.speak("Shift change.", {speakers = {"d1", "d3"}})
 ```
 
-These are independent [jobs](./slai-tools). For a single endpoint, use `pin = 0` or `ref_id = id`. For a group, supply 1–32 pin names (`"d0"` through `"d5"`) or numeric reference IDs from `device_list()`. A number in a group is a device ID. Don't combine a group with `pin` or `ref_id`.
+Listening and speaking are separate [jobs](./slai-tools). For one device, use `pin = 0` or `ref_id = id`. For a group, list 1–32 devices using pin names (`"d0"` through `"d5"`) or numeric reference IDs from `device_list()`. A bare number in the list always means a device ID. Leave `pin` and `ref_id` out when you pass a list.
 
-An explicit list replaces the built-in devices. Duplicates count once. An invalid selection gives `invalid_audio_route`. Check the wiring and power for `no_microphone` or `no_speaker`. A broadcast synthesizes the reply once. Each nearby player hears it from the closest selected speaker. Other people in the room can hear it too.
+When you supply a list, the chip uses those devices in place of the built-in mic or speaker. It ignores duplicates. The host generates the announcement once. Everyone nearby hears it from the closest selected speaker.
 
-For music and video, pass the same speaker list to [ScriptedScreens](https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/guide/speakers). Playing a recording doesn't need an AI model.
+If you get `invalid_audio_route`, check how you specified the devices. For `no_microphone` or `no_speaker`, check the wiring and power.
+
+You can reuse the speaker list in [ScriptedScreens](https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/guide/speakers) to play music or video without an AI model.
 
 ## When two people talk at once
 
-One listen takes one utterance. The game uses aim and proximity to pick a microphone. For two rooms, put the second pair on **d2** and **d3** and run the add-on's `Examples/intercom.lua`. It keeps four listens open and matches each completed job to its own room.
+Suppose you ask a question in the greenhouse and someone in the workshop asks another before you get an answer. If the chip only remembers the last mic it heard, both replies could end up in the workshop.
+
+Each listen handles one request. The game picks a mic based on where you're aiming and how close you are. With the second pair on **d2** and **d3**, try `Examples/intercom.lua`. It keeps four listens open and tracks each question separately.
 
 | Question | Field to keep |
 | --- | --- |
@@ -34,6 +42,4 @@ One listen takes one utterance. The game uses aim and proximity to pick a microp
 | Who spoke? | `result.human_ref_id` from the listen job |
 | Where should the answer play? | Map `result.microphone_ref_id` to that room's speaker |
 
-Keep this mapping with the chat job until its reply is ready. A single “last speaker” variable can send one player's answer to another room. If you use an agent with history, give each player a separate session.
-
-For a wake phrase, try `speech.listen({wake = "hey computer", require_ptt = true})`. The phrase filters the utterance. You still hold V in this example.
+Save the player and room with each chat job until the answer arrives. If the agent remembers previous messages, give each player a separate session.
