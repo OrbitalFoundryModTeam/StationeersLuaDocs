@@ -22,13 +22,13 @@ local listen = speech.listen({microphones = {"d0", "d2"}, require_ptt = true})
 local announcement = tts.speak("Speaker test.", {speakers = {"d1", "d3"}})
 ```
 
-Listening and speaking are separate [jobs](./slai-tools). For one device, use `pin = 0` or `ref_id = id`. For a group, list 1–32 devices using pin names (`"d0"` through `"d5"`) or numeric reference IDs from `ic.find("Main Speaker")` or `device_list()`. A bare number in the list always means a device ID. Leave `pin` and `ref_id` out when you pass a list.
+Listening and speaking are separate [jobs](./slai-tools). For one device, use `pin = 0` or `ref_id = id`. For a group, list 1–32 devices using pin names (`"d0"` through `"d5"`) or numeric reference IDs from `ic.find("Main Speaker")` or `device_list()`. In AI voice lists, a number is a device ID. Leave `pin` and `ref_id` out when you pass a list.
 
 When you supply a list, the chip uses those devices in place of the built-in mic or speaker. It ignores duplicates. The host generates the announcement once. Everyone nearby hears it from the closest selected speaker.
 
 If you get `invalid_audio_route`, check how you specified the devices. For `no_microphone` or `no_speaker`, check the wiring and power.
 
-For music and video, see [ScriptedScreens speaker selection](https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/guide/speakers).
+For music and video, [ScriptedScreens](https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/guide/speakers) uses `speakers` for numeric pins and `"console"`, and `speaker_ids` for device IDs.
 
 ## When two people talk at once
 
