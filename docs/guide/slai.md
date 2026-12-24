@@ -1,5 +1,9 @@
 # StationeersLua AI (SLAI)
 
+::: info Beta
+StationeersLua AI is in public beta. Script APIs and settings may still change. Report problems in #bug-reports on [Discord](https://discord.gg/HxvySSu5G3).
+:::
+
 The optional StationeersLua AI add-on gives you the `slai` table on your Lua chips. You can try it with just a powered IC housing. Get a greeting in the chip log first, then [wire an intercom](./slai-voice) or [teach the assistant to look things up in Stationpedia](./slai-tools).
 
 ## Set up the host
@@ -33,7 +37,7 @@ By default, the host runs everything locally. If you want to use a cloud model f
 | Chat and tools | Qwen3 1.7B, 1.42 GB | Ollama, OpenAI, Anthropic, Gemini or an OpenAI-compatible endpoint |
 | Spoken replies | Piper LJ Speech, US English, 67 MB | OpenAI Realtime or ElevenLabs |
 
-The models download separately from the mod. All three downloads total about 1.65 GB. Leave a little extra room to unpack them.
+The models download separately from the mod. All three downloads total about 1.65 GB. Leave a little extra room to unpack them. Local models need a Windows x64 host.
 
 The host checks the files and saves them in `Documents/My Games/Stationeers/StationeersLuaAI/models`. After that, you can play offline. If a local model is missing, you get an error. The mod never switches that stage to a cloud provider on its own.
 
