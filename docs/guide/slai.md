@@ -8,7 +8,7 @@ The optional StationeersLua AI add-on gives you the `slai` table on your Lua chi
 
 ## Set up the host
 
-1. Follow the [StationeersLua installation guide](./installation). Everyone who joins needs the same mod order as the host. Enable IC10 Editor first, then StationeersLua, then StationeersLua AI. Add ScriptedScreens if you want a touchscreen.
+1. Follow the [StationeersLua installation guide](./installation), then subscribe to **[StationeersLua AI](https://steamcommunity.com/sharedfiles/filedetails/?id=3862592432)** on the Steam Workshop. Everyone who joins needs the same mod order as the host. Enable IC10 Editor first, then StationeersLua, then StationeersLua AI. Add ScriptedScreens if you want a touchscreen.
 2. The host sees the setup window on first launch. You can reopen it under **Settings → Gameplay → Manage AI Models**.
 3. Choose **Chat and tools**. You can leave speech recognition and spoken replies off for now. Check the download size before you confirm, or choose **Later** to skip it for this session.
 4. Put a Lua chip in the housing and run this script. You can also use `Examples/hello.lua` from the AI mod.

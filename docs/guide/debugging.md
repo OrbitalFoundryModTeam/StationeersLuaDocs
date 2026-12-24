@@ -90,11 +90,14 @@ With the **Lua** formatter active, the IC10Editor also applies **Lua auto-indent
 ## Checking Device Connections
 
 ```lua
--- Print all device info for debugging
-for i = 0, 5 do
-    local id = device_id(i)
-    local name = device_name(i)
-    print(string.format("d%d: id=%s name=%s", i, tostring(id), tostring(name)))
+-- What each pin is set to
+for pin = 0, 5 do
+    print("d" .. pin .. ": " .. (device_name(pin) or "not connected"))
+end
+
+-- Everything on the data network, with reference IDs
+for _, device in ipairs(device_list()) do
+    print(device.ref_id, device.display_name)
 end
 ```
 

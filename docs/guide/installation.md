@@ -27,6 +27,10 @@ For custom touchscreen UIs on computer consoles, tablets, and programmable visor
 
 ScriptedScreens requires StationeersLua - it validates the version on load and will self-disable if StationeersLua is missing or too old.
 
+## Optional: StationeersLua AI (beta)
+
+For AI chat, voice input and spoken replies in your scripts, also subscribe to **[StationeersLua AI](https://steamcommunity.com/sharedfiles/filedetails/?id=3862592432)** on the Steam Workshop. The [setup guide](/guide/slai) covers the model downloads.
+
 ## Optional: VS Code Extension
 
 For external editing, chip browsing, and debugger attach, install the **StationeersLua VS Code extension** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=OrbitalFoundryModdingCrew.stationeers-lua) or from [Open VSX](https://open-vsx.org/extension/OrbitalFoundryModdingCrew/stationeers-lua) (VSCodium and other Open VSX-based editors).
