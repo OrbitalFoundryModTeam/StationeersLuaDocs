@@ -33,13 +33,15 @@ By default, the host runs everything locally. If you want to use a cloud model f
 
 | Stage | Local download | Other choices |
 | --- | --- | --- |
-| Speech to text | Whisper Base.en, English, 161 MB | OpenAI |
+| Speech to text | Whisper, 161 MB for English, 375 MB for other languages | OpenAI |
 | Chat and tools | Qwen3 1.7B, 1.42 GB | Ollama, OpenAI, Anthropic, Gemini or an OpenAI-compatible endpoint |
-| Spoken replies | Piper LJ Speech, US English, 67 MB | OpenAI Realtime or ElevenLabs |
+| Spoken replies | Piper, 67 MB per language | OpenAI Realtime or ElevenLabs |
 
-The models download separately from the mod. All three downloads total about 1.65 GB. Leave a little extra room to unpack them. Local models need a Windows x64 host.
+The models download separately from the mod. All three downloads total about 1.65 GB for English and 1.86 GB for other languages. Leave a little extra room to unpack them. Local models need a Windows x64 host.
 
 The host checks the files and saves them in `Documents/My Games/Stationeers/StationeersLuaAI/models`. After that, you can play offline. If a local model is missing, you get an error. The mod never switches that stage to a cloud provider on its own.
+
+Local speech covers 19 languages. Pick yours under **Voice language** in **Manage AI Models**. A dedicated server uses `Language` under `[Local]` in its config file.
 
 Prewarming loads the models in the background so your first question gets a quicker reply. If you'd prefer to load each model when you first use it, turn off prewarming in **Manage AI Models**.
 

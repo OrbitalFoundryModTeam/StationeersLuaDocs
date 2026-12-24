@@ -4,13 +4,13 @@ Turn on all three stages in [AI setup](./slai). A ScriptedScreens console alread
 
 ## Build an intercom
 
-1. At the Electronics Printer, print **Kit (Lua Audio)** and build the blue **Lua Microphone**. If you already have a Passive Speaker or Klaxon Speaker, use it. Otherwise, print a second kit and build the orange **Lua Speaker**.
+1. At the Electronics Printer, print **Kit (Intercom)** and build an **Intercom Microphone**. If you already have a Passive Speaker or Klaxon Speaker, use it. Otherwise, print a second kit and build an **Intercom Speaker**. Both mount on a frame face, with the port underneath.
 2. Connect both devices to the housing's data network. Assign the mic to **d0** and the speaker to **d1**. Check the power and volume, then run the script. You won't hear a speaker in vacuum.
-3. Stand within 4 m and aim at the mic or console. Press **V** to bring up the permission prompt. Once you allow push-to-talk, hold **V** while you speak and release it to send.
+3. Stand within 4 m and aim at the mic or console. Press **K** to bring up the permission prompt. Once you allow push-to-talk, hold **K** while you speak and release it to send.
 
 You can allow push-to-talk and decline automatic recording. Each choice applies to every chip using that mode until you leave the world. If you allow automatic recording, a chip can start recording right away. Your operating system may also ask for microphone access.
 
-For a wake phrase, try `speech.listen({wake = "hey computer", require_ptt = true})`. Hold V as usual and start your question with "hey computer".
+For a wake phrase, try `speech.listen({wake = "hey computer", require_ptt = true})`. Hold K as usual and start your question with "hey computer".
 
 ## Add a second room
 
