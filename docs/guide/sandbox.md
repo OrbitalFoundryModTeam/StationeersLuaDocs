@@ -76,7 +76,7 @@ Server-authoritative (same host rule as instruction limits). See [Save/Load Pers
 | `table` | Full: `table.insert`, `table.remove`, `table.sort`, etc. |
 | `coroutine` | Full: `coroutine.create`, `coroutine.resume`, `coroutine.yield`, etc. `sleep`/`yield` work inside user coroutines. |
 | `utf8` | UTF-8 string handling |
-| `os.clock` | High-resolution timer |
+| `os.clock` | CPU time the game has used, in seconds. To measure elapsed time, use [`util.game_time()`](/api/time) |
 | `os.time` | Current Unix timestamp |
 | `os.date` | Date/time formatting |
 | `os.difftime` | Time difference |

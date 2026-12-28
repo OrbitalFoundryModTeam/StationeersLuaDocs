@@ -16,7 +16,7 @@ ic.net.register("get_status", function(payload, fromId, fromName)
     return {
         temp = temp,
         pressure = pressure,
-        uptime = os.clock()
+        uptime = util.game_time()
     }
 end)
 
@@ -79,6 +79,39 @@ ic.net.request("ServerChip", "set_mode", { mode = 3 },
 while true do yield() end
 ```
 
+### When No Reply Comes
+
+*Requires StationeersLua 1.1.3 or later.*
+
+The callback runs only when a reply arrives, including one that says the handler failed. Pass `on_timeout` as the last argument to also find out when no reply came in time, because the target never registered the method or took too long.
+
+```lua
+local function askStatus(triesLeft)
+    ic.net.request("ServerChip", "get_status", nil,
+        function(ok, payload, err)
+            if ok then print("Temp: " .. tostring(payload.temp)) end
+        end,
+        5,
+        function(requestId)
+            if triesLeft > 0 then
+                askStatus(triesLeft - 1)
+            else
+                print("ServerChip is not answering")
+            end
+        end
+    )
+end
+
+askStatus(2)
+while true do yield() end
+```
+
+- For each request, either the callback or `on_timeout` runs, never both. A reply that arrives after the timeout is ignored.
+- `requestId` is the value `ic.net.request` returned for that request.
+- `on_timeout` can be a function or the name of a global function. Pass `nil` as the timeout to keep the 10 second default.
+- Without `on_timeout`, a request that gets no reply expires silently.
+- A target that isn't on the network is not a timeout: `ic.net.request` raises an error right away. Wrap the call in `pcall` if the target may be missing.
+
 ## RPC Rules
 
 | Rule | Detail |
@@ -87,7 +120,7 @@ while true do yield() end
 | Timeout | Default 10s, max 120s |
 | Handler pauses | `yield()` and `sleep()` are allowed; return value and errors reach the caller when the handler completes |
 | Error handling | If handler throws, `ok = false` and `err` contains the message |
-| Timed-out requests | The callback never runs. `on_timeout(requestId)` runs if you passed one; otherwise the request expires silently. A reply that arrives later is ignored |
+| Timed-out requests | The callback never runs. `on_timeout(requestId)` runs if you passed one; see [When No Reply Comes](#when-no-reply-comes) |
 
 ## Function Reference
 
