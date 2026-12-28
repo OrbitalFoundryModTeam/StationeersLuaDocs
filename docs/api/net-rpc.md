@@ -62,7 +62,10 @@ ic.net.request("ServerChip", "get_status", nil,
             print("RPC failed: " .. tostring(err))
         end
     end,
-    10  -- Timeout in seconds (default 10, max 120)
+    10,  -- Timeout in seconds (default 10, max 120)
+    function(requestId)  -- Optional: runs instead of the callback if no reply came in time
+        print("No answer from ServerChip")
+    end
 )
 
 -- Call with parameters
@@ -84,7 +87,7 @@ while true do yield() end
 | Timeout | Default 10s, max 120s |
 | Handler pauses | `yield()` and `sleep()` are allowed; return value and errors reach the caller when the handler completes |
 | Error handling | If handler throws, `ok = false` and `err` contains the message |
-| Timed-out requests | Silently expired (no callback) |
+| Timed-out requests | The callback never runs. `on_timeout(requestId)` runs if you passed one; otherwise the request expires silently. A reply that arrives later is ignored |
 
 ## Function Reference
 
@@ -92,4 +95,4 @@ while true do yield() end
 |---|---|---|
 | `ic.net.register(method, handler)` | — | Register RPC method |
 | `ic.net.unregister(method)` | — | Unregister RPC method |
-| `ic.net.request(target, method, payload, callback [, timeout])` | — | Call RPC method |
+| `ic.net.request(target, method, payload, callback [, timeout [, on_timeout]])` | request ID | Call RPC method. `on_timeout(requestId)` runs instead of `callback` when no reply came in time (StationeersLua 1.1.3) |
