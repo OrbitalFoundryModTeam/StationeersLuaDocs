@@ -9,7 +9,7 @@ info:
 
     **Enable in-game:** BepInEx config section `[MCP Server]` → `EnableExtensionApi = true`.
 
-    **Not the in-game Lua `ic.http` client API** — see the [HTTP API reference](/StationeersLuaDocs/api/http)
+    **Not the in-game Lua `ic.http` client API** — see the [HTTP API reference](/api/http)
     for chip-side outbound HTTP.
 
     Reference documentation only. The VS Code extension is the supported client for live requests.

@@ -3,10 +3,10 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: 'StationeersLua',
   description: 'Lua scripting for Stationeers programmable chips',
-  base: '/StationeersLuaDocs/',
+  base: '/',
   
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/StationeersLuaDocs/favicon.png' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
   ],
 
   themeConfig: {
@@ -19,7 +19,7 @@ export default defineConfig({
       {
         text: 'Links',
         items: [
-          { text: 'ScriptedScreens Docs', link: 'https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/' },
+          { text: 'ScriptedScreens Docs', link: 'https://scriptedscreens.orbitalfoundry.cc/' },
           { text: 'Discord', link: 'https://discord.gg/HxvySSu5G3' },
           { text: 'Ko-fi', link: 'https://ko-fi.com/G2G61S5ZB5' },
         ]

@@ -11,7 +11,7 @@ npm run docs:dev      # local preview
 npm run docs:build    # output: docs/.vitepress/dist
 ```
 
-Deploy: push to `master` → GitHub Actions → GitHub Pages at `https://orbitalfoundrymodteam.github.io/StationeersLuaDocs/` (`base: '/StationeersLuaDocs/'` in `docs/.vitepress/config.mts`).
+Deploy: push to `master` → GitHub Actions → GitHub Pages at `https://stationeerslua.orbitalfoundry.cc/` (`base: '/'` in `docs/.vitepress/config.mts`).
 
 ## Content layout
 

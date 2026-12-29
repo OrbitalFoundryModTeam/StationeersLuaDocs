@@ -34,10 +34,10 @@ Push to `main` — GitHub Actions will automatically build and deploy to GitHub 
 2. Set **Source** to **GitHub Actions**
 3. Push to `main` and the workflow will deploy automatically
 
-### Update `base` URL
+### Custom domain
 
-In `docs/.vitepress/config.mts`, update the `base` field to match your GitHub repo name:
+The site is served from `https://stationeerslua.orbitalfoundry.cc/`, set under **Settings → Pages → Custom domain**. It sits at the root of the domain, so `base` in `docs/.vitepress/config.mts` stays:
 
 ```ts
-base: '/StationeersLuaDocs/',
+base: '/',
 ```

@@ -33,7 +33,7 @@ When you supply a list, the chip uses those devices in place of the built-in mic
 
 If you get `invalid_audio_route`, check how you specified the devices. For `no_microphone` or `no_speaker`, check the wiring and power.
 
-[ScriptedScreens](https://orbitalfoundrymodteam.github.io/ScriptedScreensDocs/guide/speakers) uses the same `speakers` and `speaker_ids` options for music and video.
+[ScriptedScreens](https://scriptedscreens.orbitalfoundry.cc/guide/speakers) uses the same `speakers` and `speaker_ids` options for music and video.
 
 ## When two people talk at once
 
