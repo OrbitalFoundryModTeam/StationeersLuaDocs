@@ -19,29 +19,21 @@ hero:
       link: https://steamcommunity.com/sharedfiles/filedetails/?id=3659911735
 
 features:
-  - icon: 🚀
-    title: Full Lua 5.2 Runtime
+  - title: Full Lua 5.2 Runtime
     details: Write scripts using standard Lua syntax — loops, functions, tables, closures, and more. No more 16-register limits or jump-label spaghetti.
-  - icon: 🔌
-    title: Complete Device API
+  - title: Complete Device API
     details: Read/write logic values, slots, reagents, memory, and batch operations. Everything IC10 can do, but with clean function calls.
-  - icon: 🌐
-    title: Inter-Chip Networking
+  - title: Inter-Chip Networking
     details: Send messages, publish/subscribe to topics, and call remote procedures between Lua chips on the same data network.
-  - icon: 📚
-    title: Library Chips
+  - title: Library Chips
     details: Write reusable modules on library chips. Other chips load them with require() — just like real Lua development.
-  - icon: 🪲
-    title: VS Code Debugging
+  - title: VS Code Debugging
     details: Attach from VS Code with breakpoints, pause/step controls, stack/scopes/variables, and runtime output routed into the debug session.
-  - icon: 🤖
-    title: MCP Server & AI Editors
+  - title: MCP Server & AI Editors
     details: Built-in Model Context Protocol server lets AI-aware editors discover chips, read/write code, and drive the debugger.
-  - icon: 💾
-    title: Save/Load Persistence
+  - title: Save/Load Persistence
     details: Chip memory persists automatically. Use ic.persist for custom string state across saves, housing power cycles, and chip pull/reinsert.
-  - icon: 🎮
-    title: ScriptedScreens Integration
+  - title: ScriptedScreens Integration
     details: Build custom touchscreen UIs on computer consoles with the companion ScriptedScreens mod — buttons, charts, gauges, and more.
 ---
 

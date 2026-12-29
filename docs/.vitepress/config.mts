@@ -7,6 +7,8 @@ export default defineConfig({
   
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/logo.png' }],
+    ['meta', { name: 'theme-color', content: '#050c12' }],
+    ['link', { rel: 'preload', href: '/fonts/manrope.woff2', as: 'font', type: 'font/woff2', crossorigin: '' }],
   ],
 
   themeConfig: {
@@ -19,7 +21,6 @@ export default defineConfig({
       {
         text: 'Links',
         items: [
-          { text: 'ScriptedScreens Docs', link: 'https://scriptedscreens.orbitalfoundry.cc/' },
           { text: 'Steam Workshop', link: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3659911735' },
           { text: 'Discord', link: 'https://discord.gg/HxvySSu5G3' },
           { text: 'Ko-fi', link: 'https://ko-fi.com/G2G61S5ZB5' },

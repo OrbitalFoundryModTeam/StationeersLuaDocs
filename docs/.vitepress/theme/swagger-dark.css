@@ -22,14 +22,14 @@
 }
 
 .dark .swagger-ui-host .swagger-ui .info .title small.version-stamp {
-  background: #1e293b;
+  background: var(--vp-c-bg-soft);
   color: #94a3b8;
 }
 
 /* Filter bar */
 .dark .swagger-ui-host .swagger-ui .filter-container input[type='text'] {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
   color: #f1f5f9;
 }
 
@@ -40,7 +40,7 @@
 /* Section tags */
 .dark .swagger-ui-host .swagger-ui .opblock-tag {
   color: #f1f5f9;
-  border-bottom-color: #334155;
+  border-bottom-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui .opblock-tag small {
@@ -53,14 +53,14 @@
 
 /* Operation blocks */
 .dark .swagger-ui-host .swagger-ui .opblock {
-  background: #111827;
-  border-color: #334155;
+  background: var(--vp-c-bg-alt);
+  border-color: var(--vp-c-divider);
   box-shadow: none;
 }
 
 .dark .swagger-ui-host .swagger-ui .opblock .opblock-section-header {
-  background: #1e293b;
-  border-color: #334155;
+  background: var(--vp-c-bg-soft);
+  border-color: var(--vp-c-divider);
   box-shadow: none;
 }
 
@@ -137,12 +137,12 @@
 .dark .swagger-ui-host .swagger-ui table thead tr td,
 .dark .swagger-ui-host .swagger-ui table thead tr th {
   color: #f1f5f9;
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui table tbody tr td {
   color: #e2e8f0;
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui .parameter__name,
@@ -169,9 +169,9 @@
 .dark .swagger-ui-host .swagger-ui .response-col_description,
 .dark .swagger-ui-host .swagger-ui .response-col_description__inner,
 .dark .swagger-ui-host .swagger-ui .response-col_description__inner div {
-  background: #111827 !important;
+  background: var(--vp-c-bg-alt) !important;
   color: #e2e8f0 !important;
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui .response-control-media-type__title,
@@ -181,14 +181,14 @@
 
 .dark .swagger-ui-host .swagger-ui .response-control-media-type select,
 .dark .swagger-ui-host .swagger-ui select {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
   color: #f1f5f9;
 }
 
 .dark .swagger-ui-host .swagger-ui .responses-header td {
   color: #94a3b8;
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 /* Code blocks / examples */
@@ -201,22 +201,22 @@
 .dark .swagger-ui-host .swagger-ui input[type='password'],
 .dark .swagger-ui-host .swagger-ui input[type='search'],
 .dark .swagger-ui-host .swagger-ui input[type='email'] {
-  background: #0f172a !important;
+  background: var(--vp-c-bg) !important;
   color: #e2e8f0 !important;
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui .copy-to-clipboard {
-  background: #1e293b;
+  background: var(--vp-c-bg-soft);
 }
 
 .dark .swagger-ui-host .swagger-ui .copy-to-clipboard button {
-  background: #334155;
+  background: var(--vp-c-divider);
 }
 
 /* Models / schemas */
 .dark .swagger-ui-host .swagger-ui section.models {
-  border-color: #334155;
+  border-color: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui section.models h4 {
@@ -224,12 +224,12 @@
 }
 
 .dark .swagger-ui-host .swagger-ui section.models .model-container {
-  background: #111827;
+  background: var(--vp-c-bg-alt);
 }
 
 .dark .swagger-ui-host .swagger-ui .model-box,
 .dark .swagger-ui-host .swagger-ui .model {
-  background: #111827;
+  background: var(--vp-c-bg-alt);
 }
 
 .dark .swagger-ui-host .swagger-ui .model-title,
@@ -258,12 +258,12 @@
 
 .dark .swagger-ui-host .swagger-ui .btn {
   color: #f1f5f9;
-  border-color: #334155;
-  background: #1e293b;
+  border-color: var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
 }
 
 .dark .swagger-ui-host .swagger-ui .btn:hover {
-  background: #334155;
+  background: var(--vp-c-divider);
 }
 
 .dark .swagger-ui-host .swagger-ui .loading-container .loading::after {
